@@ -59,10 +59,8 @@ body {
 
 .header {
   background-color: var(--pine);
-  background-image: radial-gradient(
-      rgba(255, 255, 255, 0.05) 1px,
-      transparent 1px
-    ),
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size:
     26px 26px,
@@ -187,8 +185,7 @@ body {
   right: 0;
   height: 6px;
   background:
-    linear-gradient(var(--gold-soft), var(--gold-soft)) top / 100% 1px
-      no-repeat,
+    linear-gradient(var(--gold-soft), var(--gold-soft)) top / 100% 1px no-repeat,
     linear-gradient(var(--gold-soft), var(--gold-soft)) bottom / 100% 1px
       no-repeat;
   opacity: 0.55;
