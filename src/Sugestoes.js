@@ -206,7 +206,7 @@ const Sugestoes = () => {
       <div className='brand'>
         <h1>Amigo secreto</h1>
         <p className='brand-sub'>Edição de Natal de 2026</p>
-        <p className='gift-note'>Valor do presente entre R$ 100,00</p>
+        <p className='gift-note'>Valor do presente R$ 100,00</p>
       </div>
     )
   }
