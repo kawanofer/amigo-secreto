@@ -5,44 +5,12 @@ import { isEmpty, toUpper, trim, snakeCase } from 'lodash'
 import { toast } from 'react-toastify'
 import { useForm } from 'react-hook-form'
 
-import { initializeApp } from 'firebase/app'
-import {
-  getFirestore,
-  doc,
-  collection,
-  setDoc,
-  getDocs,
-} from 'firebase/firestore'
+import { doc, collection, setDoc, getDocs } from 'firebase/firestore'
+
+import { db } from './firebase'
+import { NAMES } from './constants'
 
 const ROOT_COLLECTION = 'sugestoes'
-
-const NAMES = [
-  'Bianca C. K. Hoffmann',
-  'Cristiane Kawano',
-  'Daniela Stoebel',
-  'Davi Toshio',
-  'Fernando Kawano',
-  'Glaucio Pereira',
-  'Glaucio Filho',
-  'Glauco Perreira Jr',
-  'João Azuir',
-  'João Henrique',
-  'Jorge Kawano',
-  'Juliano Hoffmann',
-  'Leonardo Pereira',
-  'Luana Pereira',
-  'Marina C. Hoffmann',
-  'Myrian T. Pereira',
-  'Rafael S. Pereira ',
-  'Rafaela C. Hoffmann',
-  'Sandra Burkinski',
-  'Selma Camargo',
-  'Sérgio Stebel',
-  'Sirlei Kawano',
-  'Teresa Stebel',
-  'Tia Gege',
-  'Vanessa Stebel',
-]
 
 const toUpperSnakeCase = (string) => toUpper(snakeCase(trim(string)))
 
@@ -50,22 +18,6 @@ const Sugestoes = () => {
   const [isVisible, setIsVisible] = useState(false)
   const [suggestions, setSuggestions] = useState([])
   const sectionRefs = useRef({})
-
-  // Firebase configuration (replace with your own config)
-  const firebaseConfig = {
-    apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
-    authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
-    projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
-    storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
-    messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGE_SENDER_ID,
-    appId: process.env.REACT_APP_FIREBASE_APP_ID,
-  }
-
-  // Initialize Firebase
-  const db = useMemo(() => {
-    const app = initializeApp(firebaseConfig)
-    return getFirestore(app)
-  }, [])
 
   const {
     register,

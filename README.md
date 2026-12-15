@@ -53,7 +53,7 @@ Aplicação simples para a família registrar sugestões de presente do amigo se
 
    > Essa regra libera acesso para qualquer pessoa com o link — adequado para um uso familiar informal, mas não para dados sensíveis.
 
-4. Edite a lista de convidados em `src/Sugestoes.js` (constante `NAMES`).
+4. Edite a lista de convidados em `src/constants.js` (constante `NAMES`).
 
 ## Uso
 
